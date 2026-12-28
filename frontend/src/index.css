@@ -1,0 +1,17 @@
+/* Keep index.css as a thin reset layer to avoid conflicting with App.css layout. */
+html,
+body,
+#root {
+  width: 100%;
+  height: 100vh;
+  margin: 0;
+  overflow: hidden;
+  display: flex;
+  flex-direction: column;
+}
+
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}

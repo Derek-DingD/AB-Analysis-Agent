@@ -1,0 +1,59 @@
+[build-system]
+requires = ["setuptools>=68", "wheel"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "abanalysis"
+version = "0.1.0"
+description = "AB analysis platform with backend, frontend and tools"
+readme = "README.md"
+requires-python = ">=3.10"
+dependencies = [
+  "fastapi",
+  "uvicorn",
+  "python-multipart",
+  "pandas",
+  "numpy",
+  "statsmodels",
+  "scipy",
+  "matplotlib",
+  "seaborn",
+  "requests",
+  "python-dotenv",
+  "openpyxl",
+  "langgraph",
+  "langchain-core",
+  "opentelemetry-api",
+  "opentelemetry-sdk",
+  "markdown-pdf",
+  "pdfplumber",
+]
+
+[project.optional-dependencies]
+dev = [
+  "pytest>=8.0",
+  "httpx",
+  "ruff>=0.6",
+]
+
+[tool.setuptools.packages.find]
+where = ["."]
+include = ["app", "app.*", "backend", "backend.*"]
+exclude = ["backend.tests", "backend.tests.*"]
+
+[tool.setuptools.package-data]
+"app.agent" = ["utilities/prompt/skills/*.md"]
+
+[tool.pytest.ini_options]
+testpaths = [
+  "backend/tests",
+]
+python_files = ["test_*.py", "*_test.py"]
+
+[tool.ruff]
+line-length = 120
+target-version = "py310"
+exclude = [
+  "apps/frontend/node_modules",
+  ".cache",
+]
